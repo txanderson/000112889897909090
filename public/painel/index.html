@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rastro — painel</title>
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="loginCard">
+    <div class="logo"><i></i>Rastro</div>
+    <h1>Painel de rastreamento</h1>
+    <p class="mut">Cole o token exibido no terminal ao iniciar o servidor (também salvo em <code>data/admin-token.txt</code>).</p>
+    <label for="tok">Token de acesso</label>
+    <input id="tok" type="password" autocomplete="current-password" required>
+    <button class="btn pri" type="submit">Entrar</button>
+    <p id="loginErr" class="err" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header class="top">
+  <div class="logo"><i></i>Rastro</div>
+  <nav class="tabs scroll" aria-label="Seções">
+    <a href="#visao">Visão geral</a><a href="#dispositivos">Dispositivos</a><a href="#sessoes">Sessões</a><a href="#risco">Risco</a><a href="#aovivo">Ao vivo</a>
+  </nav>
+  <div class="tools">
+    <select id="days" aria-label="Período"><option value="1">Hoje</option><option value="7" selected>7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option></select>
+    <button class="btn" id="refresh">Atualizar</button>
+    <button class="btn ghost" id="logout">Sair</button>
+  </div>
+</header>
+
+<main>
+  <section id="v-visao" class="view">
+    <div class="kpis" id="kpis"></div>
+    <div class="cols">
+      <div class="panel wide"><h2>Sessões por dia</h2><div class="fig"><svg id="daily" role="img" aria-label="Sessões e visitantes por dia"></svg></div></div>
+      <div class="panel"><h2>Funil de compra</h2><div id="funnel"></div></div>
+    </div>
+    <div class="cols three">
+      <div class="panel"><h2>Como os visitantes foram reconhecidos</h2><div id="methods"></div></div>
+      <div class="panel"><h2>Origens</h2><table class="tbl" id="sources"></table></div>
+      <div class="panel"><h2>Páginas mais vistas</h2><table class="tbl" id="pages"></table></div>
+    </div>
+    <div class="panel"><h2>Navegadores e sistemas</h2><div id="browsers"></div></div>
+  </section>
+
+  <section id="v-dispositivos" class="view" hidden>
+    <div class="bar"><h2>Dispositivos</h2><input id="dq" type="search" placeholder="Buscar por ID, navegador, GPU ou conta"></div>
+    <div class="scroll"><table class="tbl hover" id="devs"></table></div>
+  </section>
+
+  <section id="v-sessoes" class="view" hidden>
+    <div class="bar"><h2>Sessões</h2><label class="inline"><input type="checkbox" id="onlyReplay"> Só com gravação</label></div>
+    <div class="scroll"><table class="tbl hover" id="sess"></table></div>
+  </section>
+
+  <section id="v-risco" class="view" hidden>
+    <div class="bar"><h2>Sessões com risco médio ou alto</h2></div>
+    <div id="riskList" class="riskList"></div>
+  </section>
+
+  <section id="v-aovivo" class="view" hidden>
+    <div class="bar"><h2>Eventos ao vivo</h2><span class="mut" id="liveState">atualiza a cada 3 s</span></div>
+    <ul id="live" class="live"></ul>
+  </section>
+</main>
+</div>
+
+<aside id="drawer" class="drawer" hidden aria-modal="true" role="dialog">
+  <div class="dhead"><h2 id="dTitle"></h2><button class="btn ghost" id="dClose" aria-label="Fechar">Fechar</button></div>
+  <div id="dBody" class="dbody"></div>
+</aside>
+
+<div id="player" class="player" hidden role="dialog" aria-modal="true" aria-label="Replay de sessão">
+  <div class="pbar">
+    <b>Replay</b>
+    <select id="pPage" aria-label="Página"></select>
+    <button class="btn pri" id="pPlay">Reproduzir</button>
+    <select id="pSpeed" aria-label="Velocidade"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select>
+    <label class="inline"><input type="checkbox" id="pSkip" checked> Pular inatividade</label>
+    <span id="pTime" class="mono">0:00 / 0:00</span>
+    <button class="btn ghost" id="pClose">Fechar</button>
+  </div>
+  <input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Posição">
+  <div class="pstage" id="pStage">
+    <div class="pframe" id="pFrame"><iframe id="pIf" sandbox="allow-same-origin" title="Página gravada"></iframe><div id="pCursor" class="cursor"></div><div id="pClicks"></div></div>
+  </div>
+  <ol id="pLog" class="plog"></ol>
+</div>
+
+<div id="confirm" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="mcard"><h2 id="cTitle"></h2><p id="cText"></p><div class="row"><button class="btn danger" id="cYes"></button><button class="btn" id="cNo">Cancelar</button></div></div>
+</div>
+<div id="toast" role="status"></div>
+<script src="painel.js"></script>
+</body>
+</html>

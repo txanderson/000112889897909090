@@ -1,0 +1,9 @@
+{
+  "name": "rastro",
+  "version": "1.0.0",
+  "description": "Rastro: identificação de dispositivo, antifraude, analytics e replay de sessão first-party, com consentimento LGPD. Zero dependências.",
+  "main": "server.js",
+  "engines": { "node": ">=22.5" },
+  "scripts": { "start": "node --no-warnings server.js", "dev": "node --no-warnings --watch server.js" },
+  "license": "MIT"
+}

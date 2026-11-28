@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagamento | Loja Aurora</title><link rel="stylesheet" href="loja.css">
+<script src="/rastro.js" data-endpoint="/r" data-site="loja-aurora" data-policy="/loja/privacidade.html" async></script>
+</head><body data-page="checkout">
+<header><a class="logo" href="./">aurora<span>.</span></a><nav><a href="./">Produtos</a><a href="conta.html">Minha conta</a><a href="carrinho.html">Carrinho <span class="pill" id="cartN">0</span></a></nav></header>
+<main>
+<h1>Pagamento</h1><p>Total: <b id="tot"></b></p>
+<form id="pay" autocomplete="on">
+<label>Nome completo<input id="nome" name="nome" autocomplete="name" required></label>
+<label>E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+<div class="two"><label>CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" required></label><label>CPF<input name="cpf" inputmode="numeric" required></label></div>
+<fieldset><legend>Forma de pagamento</legend><label><input type="radio" name="pm" value="cartao" checked> Cartão</label><label><input type="radio" name="pm" value="pix"> Pix</label><label><input type="radio" name="pm" value="boleto"> Boleto</label></fieldset>
+<label>Número do cartão<input name="cc-number" autocomplete="cc-number" inputmode="numeric" placeholder="0000 0000 0000 0000" required></label>
+<div class="two"><label>Validade<input name="cc-exp" autocomplete="cc-exp" placeholder="MM/AA" required></label><label>CVV<input name="cc-csc" autocomplete="cc-csc" inputmode="numeric" required></label></div>
+<button class="btn pri" id="payBtn">Pagar agora</button>
+<p style="font-size:14px;color:#636363;margin:0">Demonstração: nenhum pagamento é processado. Use dados fictícios.</p>
+</form><div id="risk" hidden></div>
+</main>
+<footer>Loja Aurora é fictícia: existe só para demonstrar o Rastro. <a href="privacidade.html">Privacidade</a></footer>
+<div id="dbg"></div><div id="toast" role="status"></div>
+<script src="loja.js"></script>
+</body></html>
